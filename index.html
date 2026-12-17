@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بارکد ساز امید</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body {
+  font-family: Tahoma, sans-serif;
+  background: #f4f6f8;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+}
+
+h2 {
+  color: #087e55;
+}
+
+textarea {
+  width: 95%;
+  height: 100px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+button {
+  background: #087e55;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#qrcode {
+  display: flex;
+  justify-content: center;
+  margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>بارکد ساز امید</h2>
+
+<p>متن یا لینک خود را وارد کنید:</p>
+
+<textarea id="text" placeholder="اینجا بنویسید..."></textarea>
+
+<br>
+
+<button onclick="createQR()">ساخت QR</button>
+
+<div id="qrcode"></div>
+
+<button id="download" onclick="downloadQR()" hidden>
+دانلود QR
+</button>
+
+</div>
+
+<script>
+function createQR() {
+  const text = document.getElementById("text").value.trim();
+  const box = document.getElementById("qrcode");
+  const download = document.getElementById("download");
+
+  if (!text) {
+    alert("لطفاً متن یا لینک وارد کنید");
+    return;
+  }
+
+  if (typeof QRCode === "undefined") {
+    alert("اتصال اینترنت را بررسی کنید");
+    return;
+  }
+
+  box.innerHTML = "";
+
+  new QRCode(box, {
+    text: text,
+    width: 220,
+    height: 220,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  download.hidden = false;
+}
+
+function downloadQR() {
+  const box = document.getElementById("qrcode");
+  const canvas = box.querySelector("canvas");
+
+  if (!canvas) return;
+
+  const link = document.createElement("a");
+  link.download = "omid-qr.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+</script>
+
+</body>
+</html>
