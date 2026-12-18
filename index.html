@@ -4,169 +4,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087e65">
+<meta name="description" content="بارکدساز امید؛ ساخت رایگان بارکد و QR Code آنلاین">
 <title>بارکد ساز امید</title>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Tahoma, sans-serif;
-  background: #f1f5f9;
-  color: #172033;
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#f0f4f8;
+  color:#172033;
 }
-
 header {
-  background: linear-gradient(135deg,#087e65,#10b981);
-  color: white;
-  padding: 30px 15px;
-  text-align: center;
+  background:linear-gradient(135deg,#087e65,#10b981);
+  color:white;
+  text-align:center;
+  padding:35px 15px;
 }
-
-header h1 {
-  margin: 0 0 10px;
-  font-size: 27px;
-}
-
-header p {
-  margin: 0;
-  font-size: 14px;
-}
-
+header h1 {font-size:27px;margin:0 0 12px}
+header p {margin:0;font-size:15px}
 .container {
-  max-width: 520px;
-  margin: 25px auto;
-  padding: 0 15px;
+  max-width:650px;
+  margin:25px auto;
+  padding:0 15px;
 }
-
 .card {
-  background: white;
-  padding: 22px;
-  border-radius: 18px;
-  box-shadow: 0 5px 22px #0000000b;
-  margin-bottom: 18px;
+  background:white;
+  padding:24px;
+  border-radius:25px;
+  margin-bottom:22px;
+  box-shadow:0 5px 22px #00000008;
 }
-
-h2 {
-  color: #087e65;
-  font-size: 19px;
-  margin-top: 0;
-}
-
+h2 {color:#087e65;font-size:21px}
 label {
-  display: block;
-  margin: 15px 0 8px;
-  font-size: 14px;
-  font-weight: bold;
+  display:block;
+  margin:18px 0 9px;
+  font-weight:bold;
 }
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d8dee8;
-  border-radius: 10px;
-  font-size: 15px;
-  background: white;
-  outline: none;
+input,select {
+  width:100%;
+  padding:15px;
+  border:1px solid #ddd;
+  border-radius:13px;
+  font-size:16px;
+  background:white;
 }
-
-input:focus, select:focus {
-  border-color: #10a37f;
-}
-
 button {
-  border: none;
-  padding: 13px 18px;
-  border-radius: 10px;
-  background: #087e65;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-  margin-top: 12px;
-  font-family: inherit;
+  border:0;
+  border-radius:13px;
+  padding:15px;
+  font-size:16px;
+  font-family:inherit;
+  cursor:pointer;
 }
-
-button:active {
-  transform: scale(.98);
-}
-
-button.secondary {
-  background: #e6f5f0;
-  color: #087e65;
-}
-
-button.dark {
-  background: #263449;
-}
-
+button:active {opacity:.8}
+.primary {background:#087e65;color:white}
+.secondary {background:#e5f5ef;color:#087e65}
+.dark {background:#263449;color:white}
 .buttons {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:20px;
 }
-
-.buttons button {
-  flex: 1;
-  min-width: 110px;
-}
-
+.full {width:100%;margin-top:12px}
 .preview {
-  min-height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fff;
-  border: 1px dashed #cbd5e1;
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 15px;
-  overflow: auto;
+  min-height:230px;
+  border:1px dashed #ccd5d9;
+  border-radius:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:white;
+  overflow:hidden;
 }
-
-#barcode {
-  max-width: 100%;
-  height: auto;
+#result {
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  gap:12px;
 }
-
-#qrcode {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+#result canvas,#result img {
+  max-width:100%;
+  height:auto;
 }
-
-#qrcode img, #qrcode canvas {
-  max-width: 100%;
-  height: auto;
+#result svg {
+  max-width:100%;
+  height:auto;
 }
-
-.hidden {
-  display: none !important;
+.status {
+  margin-top:15px;
+  text-align:center;
+  line-height:2;
+  color:#087e65;
 }
-
-.message {
-  color: #087e65;
-  text-align: center;
-  font-size: 13px;
-  min-height: 20px;
-  margin-top: 10px;
-}
-
-.hint {
-  font-size: 12px;
-  color: #64748b;
-  line-height: 1.9;
-}
-
 footer {
-  text-align: center;
-  padding: 25px;
-  color: #64748b;
-  font-size: 13px;
+  text-align:center;
+  padding:30px 15px;
+  color:#64748b;
+}
+.small {font-size:13px;color:#777;line-height:2}
+.hidden {display:none!important}
+@media(max-width:400px) {
+  .card {padding:18px}
+  header h1 {font-size:23px}
 }
 </style>
 </head>
@@ -175,16 +123,16 @@ footer {
 
 <header>
   <h1>بارکد ساز امید</h1>
-  <p>ساخت سریع بارکد و QR Code</p>
+  <p>ساخت سریع و رایگان بارکد و QR Code</p>
 </header>
 
 <main class="container">
 
-<div class="card">
+<section class="card">
   <h2>ساخت کد جدید</h2>
 
-  <label for="type">نوع کد را انتخاب کن</label>
-  <select id="type" onchange="changeType()">
+  <label for="kind">نوع کد را انتخاب کن</label>
+  <select id="kind">
     <option value="barcode">بارکد معمولی</option>
     <option value="qr">QR Code</option>
   </select>
@@ -194,272 +142,296 @@ footer {
     <select id="format">
       <option value="CODE128">CODE 128</option>
       <option value="EAN13">EAN-13</option>
+      <option value="CODE39">CODE 39</option>
+      <option value="ITF">ITF</option>
     </select>
   </div>
 
-  <label for="value">متن، عدد یا لینک</label>
-  <input id="value" type="text"
-    placeholder="اینجا وارد کن...">
+  <label for="data">متن، عدد یا لینک</label>
+  <input id="data" type="text"
+    placeholder="اینجا وارد کن..."
+    autocomplete="off">
 
-  <div class="buttons">
-    <button onclick="generateCode()">ساخت کد</button>
-    <button class="secondary" onclick="clearCode()">پاک کردن</button>
+  <div id="qrOptions" class="hidden">
+    <label for="qrSize">اندازه QR Code</label>
+    <select id="qrSize">
+      <option value="180">کوچک</option>
+      <option value="240" selected>متوسط</option>
+      <option value="320">بزرگ</option>
+    </select>
   </div>
 
-  <p class="hint" id="hint">
-    برای بارکد EAN-13 باید ۱۲ یا ۱۳ رقم وارد کنی.
-  </p>
+  <label for="color">رنگ کد</label>
+  <input id="color" type="color" value="#000000">
 
-  <p class="message" id="message"></p>
-</div>
+  <div class="buttons">
+    <button class="secondary" id="clearBtn">پاک کردن</button>
+    <button class="primary" id="generateBtn">ساخت کد</button>
+  </div>
 
-<div class="card">
+  <div class="status" id="status" aria-live="polite">
+    متن یا لینک موردنظر خودت را وارد کن.
+  </div>
+</section>
+
+<section class="card">
   <h2>پیش‌نمایش کد</h2>
-
   <div class="preview">
-    <svg id="barcode" class="hidden"></svg>
-    <div id="qrcode" class="hidden"></div>
-    <span id="empty" class="hint">
-      کد شما اینجا نمایش داده می‌شود
-    </span>
+    <div id="result">
+      <span class="small">کد شما اینجا نمایش داده می‌شود</span>
+    </div>
   </div>
 
-  <div class="buttons">
-    <button id="pngBtn" onclick="downloadPNG()" class="hidden">
-      دانلود PNG
-    </button>
+  <button class="primary full" id="downloadBtn" disabled>
+    دانلود تصویر PNG
+  </button>
 
-    <button id="svgBtn" onclick="downloadSVG()" class="secondary hidden">
-      دانلود SVG
-    </button>
-  </div>
-
-  <button class="dark" style="width:100%"
-    onclick="window.print()">
+  <button class="dark full" id="printBtn" disabled>
     چاپ کد
   </button>
-</div>
+</section>
 
-<div class="card">
+<section class="card">
   <h2>درباره بارکد ساز امید</h2>
-  <p class="hint">
-    با این ابزار می‌توانی به‌راحتی متن، شماره و لینک‌های خودت را
-    به بارکد یا QR Code تبدیل کنی و خروجی بگیری.
+  <p class="small">
+    با این ابزار می‌توانی متن، شماره و لینک‌های خودت را
+    به بارکد یا QR Code تبدیل کنی و نتیجه را ذخیره کنی.
   </p>
-  <p class="hint">
-    سریع، ساده و رایگان.
-  </p>
-</div>
+  <p class="small">سریع، ساده و رایگان ❤️</p>
+</section>
 
 </main>
 
 <footer>
   ساخته شده با ❤️ توسط امید
-  <br><br>
-  © 2026 Barcode Saz Omid
+  <p>Barcode Saz Omid © 2026</p>
 </footer>
 
 <script>
-let currentType = "";
-let currentSvg = false;
+const kind = document.getElementById("kind");
+const format = document.getElementById("format");
+const data = document.getElementById("data");
+const color = document.getElementById("color");
+const result = document.getElementById("result");
+const statusBox = document.getElementById("status");
+const barcodeOptions = document.getElementById("barcodeOptions");
+const qrOptions = document.getElementById("qrOptions");
+const downloadBtn = document.getElementById("downloadBtn");
+const printBtn = document.getElementById("printBtn");
 
-function changeType() {
-  const type = document.getElementById("type").value;
-  const options = document.getElementById("barcodeOptions");
-  const hint = document.getElementById("hint");
+let generatedCanvas = null;
 
-  options.classList.toggle("hidden", type === "qr");
+kind.addEventListener("change", () => {
+  const isQR = kind.value === "qr";
+  barcodeOptions.classList.toggle("hidden", isQR);
+  qrOptions.classList.toggle("hidden", !isQR);
+  resetResult();
+});
 
-  hint.textContent = type === "qr"
-    ? "متن یا لینک موردنظر خودت را وارد کن."
-    : "برای بارکد EAN-13 باید ۱۲ یا ۱۳ رقم وارد کنی.";
+function resetResult() {
+  result.innerHTML =
+    '<span class="small">کد شما اینجا نمایش داده می‌شود</span>';
+  generatedCanvas = null;
+  downloadBtn.disabled = true;
+  printBtn.disabled = true;
+}
 
-  clearCode();
+function showError(message) {
+  resetResult();
+  statusBox.textContent = message;
 }
 
 function generateCode() {
-  const value = document.getElementById("value").value.trim();
-  const type = document.getElementById("type").value;
-  const message = document.getElementById("message");
-
-  message.textContent = "";
+  const value = data.value.trim();
 
   if (!value) {
-    message.textContent = "لطفاً یک متن یا عدد وارد کن.";
+    showError("لطفاً ابتدا متن یا عدد موردنظر را وارد کن.");
     return;
   }
 
-  const svg = document.getElementById("barcode");
-  const qr = document.getElementById("qrcode");
-
-  svg.innerHTML = "";
-  qr.innerHTML = "";
+  resetResult();
+  statusBox.textContent = "در حال ساخت کد...";
 
   try {
-    if (type === "barcode") {
-      const format = document.getElementById("format").value;
-
-      if (format === "EAN13" &&
-          !/^\d{12,13}$/.test(value)) {
-        message.textContent =
-          "EAN-13 فقط ۱۲ یا ۱۳ رقم می‌پذیرد.";
-        return;
-      }
-
-      JsBarcode(svg, value, {
-        format: format,
-        width: 2,
-        height: 100,
-        margin: 12,
-        displayValue: true,
-        lineColor: "#111111",
-        background: "#ffffff"
-      });
-
-      svg.classList.remove("hidden");
-      qr.classList.add("hidden");
-      currentSvg = true;
-
+    if (kind.value === "qr") {
+      makeQR(value);
     } else {
-      new QRCode(qr, {
-        text: value,
-        width: 220,
-        height: 220,
-        colorDark: "#111111",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-
-      qr.classList.remove("hidden");
-      svg.classList.add("hidden");
-      currentSvg = false;
+      makeBarcode(value);
     }
-
-    currentType = type;
-
-    document.getElementById("empty").classList.add("hidden");
-    document.getElementById("pngBtn").classList.remove("hidden");
-
-    document.getElementById("svgBtn").classList.toggle(
-      "hidden", type !== "barcode"
-    );
-
-    message.textContent = "کد با موفقیت ساخته شد!";
-
   } catch (error) {
-    message.textContent = "ساخت کد انجام نشد. ورودی را بررسی کن.";
+    showError("ساخت کد ناموفق بود. اطلاعات ورودی را بررسی کن.");
+    console.error(error);
   }
 }
 
-function clearCode() {
-  document.getElementById("value").value = "";
-  document.getElementById("barcode").innerHTML = "";
-  document.getElementById("qrcode").innerHTML = "";
+function makeQR(value) {
+  if (typeof QRCode === "undefined") {
+    showError("کتابخانه QR بارگذاری نشده است. اینترنت را بررسی کن.");
+    return;
+  }
 
-  document.getElementById("barcode").classList.add("hidden");
-  document.getElementById("qrcode").classList.add("hidden");
-  document.getElementById("empty").classList.remove("hidden");
+  const size = Number(document.getElementById("qrSize").value);
 
-  document.getElementById("pngBtn").classList.add("hidden");
-  document.getElementById("svgBtn").classList.add("hidden");
+  const holder = document.createElement("div");
+  result.appendChild(holder);
 
-  document.getElementById("message").textContent = "";
-
-  currentType = "";
-}
-
-function downloadSVG() {
-  const svg = document.getElementById("barcode");
-
-  if (!svg.innerHTML.trim()) return;
-
-  const data = new XMLSerializer().serializeToString(svg);
-  const blob = new Blob([data], {
-    type: "image/svg+xml;charset=utf-8"
+  new QRCode(holder, {
+    text: value,
+    width: size,
+    height: size,
+    colorDark: color.value,
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
   });
 
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "omid-barcode.svg";
-  a.click();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function downloadPNG() {
-  if (!currentType) return;
-
-  if (currentType === "qr") {
-    const qr = document.getElementById("qrcode");
-    const canvas = qr.querySelector("canvas");
+  setTimeout(() => {
+    const canvas = holder.querySelector("canvas");
 
     if (canvas) {
-      savePNG(canvas.toDataURL("image/png"));
+      generatedCanvas = canvas;
+      finishSuccess();
       return;
     }
 
-    const img = qr.querySelector("img");
+    const img = holder.querySelector("img");
 
-    if (img) {
-      const saveImage = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = 220;
-        canvas.height = 220;
-
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, 220, 220);
-        ctx.drawImage(img, 0, 0, 220, 220);
-
-        savePNG(canvas.toDataURL("image/png"));
+    if (img && img.complete && img.naturalWidth > 0) {
+      generatedCanvas = imageToCanvas(img);
+      finishSuccess();
+    } else if (img) {
+      img.onload = () => {
+        generatedCanvas = imageToCanvas(img);
+        finishSuccess();
       };
-
-      if (img.complete) saveImage();
-      else img.onload = saveImage;
+      img.onerror = () => showError("ساخت تصویر QR ناموفق بود.");
+    } else {
+      showError("QR Code ساخته نشد. دوباره امتحان کن.");
     }
+  }, 400);
+}
 
-  } else {
-    const svg = document.getElementById("barcode");
-    const data = new XMLSerializer().serializeToString(svg);
-    const blob = new Blob([data], {
-      type: "image/svg+xml;charset=utf-8"
+function imageToCanvas(img) {
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+
+  const context = canvas.getContext("2d");
+  context.drawImage(img, 0, 0);
+
+  return canvas;
+}
+
+function makeBarcode(value) {
+  if (typeof JsBarcode === "undefined") {
+    showError("کتابخانه بارکد بارگذاری نشده است. اینترنت را بررسی کن.");
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+
+  try {
+    JsBarcode(canvas, value, {
+      format: format.value,
+      lineColor: color.value,
+      background: "#ffffff",
+      width: 2,
+      height: 100,
+      displayValue: true,
+      margin: 15,
+      font: "Arial"
     });
 
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
+    result.appendChild(canvas);
+    generatedCanvas = canvas;
+    finishSuccess();
 
-    img.onload = function() {
-      const canvas = document.createElement("canvas");
-      canvas.width = img.width * 2;
-      canvas.height = img.height * 2;
-
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      savePNG(canvas.toDataURL("image/png"));
-      URL.revokeObjectURL(url);
-    };
-
-    img.onerror = function() {
-      URL.revokeObjectURL(url);
-      document.getElementById("message").textContent =
-        "دانلود انجام نشد.";
-    };
-
-    img.src = url;
+  } catch (error) {
+    showError("این اطلاعات با قالب انتخاب‌شده سازگار نیست.");
+    console.error(error);
   }
 }
 
-function savePNG(data) {
-  const a = document.createElement("a");
-  a.href = data;
-  a.download = "omid-code.png";
-  a.click();
+function finishSuccess() {
+  if (!generatedCanvas) {
+    showError("تصویر کد ساخته نشد.");
+    return;
+  }
+
+  downloadBtn.disabled = false;
+  printBtn.disabled = false;
+  statusBox.textContent = "کد با موفقیت ساخته شد. 🎉";
 }
+
+downloadBtn.addEventListener("click", () => {
+  if (!generatedCanvas) return;
+
+  try {
+    const link = document.createElement("a");
+    link.download = kind.value === "qr"
+      ? "omid-qrcode.png"
+      : "omid-barcode.png";
+
+    link.href = generatedCanvas.toDataURL("image/png");
+    link.click();
+  } catch (error) {
+    statusBox.textContent = "دانلود ناموفق بود.";
+  }
+});
+
+printBtn.addEventListener("click", () => {
+  if (!generatedCanvas) return;
+
+  const image = generatedCanvas.toDataURL("image/png");
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    statusBox.textContent = "اجازه باز شدن پنجره چاپ را بده.";
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="fa">
+    <head>
+      <meta charset="UTF-8">
+      <title>چاپ کد - بارکد ساز امید</title>
+      <style>
+        body {
+          text-align:center;
+          padding:30px;
+          font-family:Arial,sans-serif;
+        }
+        img {max-width:95%;height:auto}
+      </style>
+    </head>
+    <body>
+      <h2>بارکد ساز امید</h2>
+      <img src="${image}" alt="کد ساخته شده">
+      <script>
+        window.onload = function() {
+          window.print();
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+});
+
+document.getElementById("generateBtn")
+  .addEventListener("click", generateCode);
+
+document.getElementById("clearBtn")
+  .addEventListener("click", () => {
+    data.value = "";
+    resetResult();
+    statusBox.textContent = "همه چیز پاک شد.";
+  });
+
+data.addEventListener("keydown", event => {
+  if (event.key === "Enter") generateCode();
+});
 </script>
 
 </body>
