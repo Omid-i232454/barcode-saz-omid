@@ -2,408 +2,496 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بارکد ساز امید</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1554b8">
+  <title>بارکد ساز امید</title>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #1554b8;
+      font-family: Tahoma, Arial, sans-serif;
+      text-align: center;
+      color: #222;
+    }
 
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #1554b8;
-  color: #172033;
-}
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 25px auto;
+      padding: 25px 20px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
 
-.container {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 25px;
-  background: white;
-  border-radius: 18px;
-  box-shadow: 0 8px 30px #001b4d40;
-}
+    h1 {
+      color: #1554b8;
+      font-size: 27px;
+      margin-top: 5px;
+      margin-bottom: 25px;
+    }
 
-h1 {
-  text-align: center;
-  color: #1554b8;
-  font-size: 27px;
-}
+    .description {
+      color: #666;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
 
-.description {
-  text-align: center;
-  color: #64748b;
-  line-height: 1.8;
-}
+    textarea,
+    select,
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 15px;
+      background: white;
+    }
 
-label {
-  display: block;
-  margin: 18px 0 8px;
-  font-weight: bold;
-}
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
 
-textarea, select, input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 9px;
-  font-size: 15px;
-  font-family: inherit;
-}
+    label {
+      display: block;
+      text-align: right;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
 
-textarea {
-  min-height: 150px;
-  resize: vertical;
-  line-height: 1.8;
-}
+    button,
+    .contact-button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #1554b8;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+    }
 
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #1554b8;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  font-family: inherit;
-}
+    button:hover,
+    .contact-button:hover {
+      background: #0d3e8c;
+    }
 
-button:hover {
-  background: #0d3e91;
-}
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
 
-.secondary {
-  background: #174b91;
-}
+    .secondary {
+      background: #333;
+    }
 
-#result {
-  margin-top: 25px;
-  padding: 20px;
-  min-height: 120px;
-  border: 1px dashed #cbd5e1;
-  border-radius: 12px;
-  text-align: center;
-  background: #ffffff;
-  overflow: auto;
-}
+    .secondary:hover {
+      background: #111;
+    }
 
-#qr {
-  display: inline-block;
-  max-width: 100%;
-}
+    #status {
+      margin: 15px 0;
+      font-size: 14px;
+      line-height: 1.8;
+    }
 
-#qr img, #qr canvas {
-  max-width: 100%;
-  height: auto;
-}
+    #resultArea {
+      margin-top: 20px;
+      padding: 12px;
+      border: 1px dashed #ccc;
+      border-radius: 12px;
+      min-height: 80px;
+      overflow: hidden;
+    }
 
-#barcode {
-  max-width: 100%;
-  height: auto;
-}
+    #resultArea canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 10px auto;
+    }
 
-#status {
-  text-align: center;
-  margin-top: 15px;
-  font-weight: bold;
-  line-height: 1.8;
-}
+    #resultArea svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 10px auto;
+    }
 
-footer {
-  text-align: center;
-  color: #64748b;
-  margin-top: 25px;
-  font-size: 13px;
-}
+    .hidden {
+      display: none !important;
+    }
 
-/* دکمه ارتباط با ما */
-.contact-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-  margin-top: 22px;
-  padding: 14px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1554b8, #2878e8);
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 5px 14px #1554b840;
-  transition: 0.2s;
-}
+    footer {
+      margin-top: 25px;
+      color: #666;
+      font-size: 13px;
+    }
 
-.contact-button:hover {
-  background: linear-gradient(135deg, #0d3e91, #1554b8);
-  transform: translateY(-2px);
-}
+    @media print {
+      body * {
+        visibility: hidden;
+      }
 
-.contact-button svg {
-  width: 22px;
-  height: 22px;
-}
+      #resultArea,
+      #resultArea * {
+        visibility: visible;
+      }
 
-@media print {
-  body {
-    background: white;
-  }
+      #resultArea {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border: none;
+      }
+    }
+  </style>
 
-  .container {
-    box-shadow: none;
-  }
+  <!-- کتابخانه ساخت QR با پشتیبانی از ECI -->
+  <script type="module">
+    import qrcodegen from
+      "https://cdn.jsdelivr.net/npm/nayuki-qr-code-generator@1.8.0/index.js";
 
-  textarea, label, select, input, button,
-  h1, .description, footer, #status,
-  .contact-button {
-    display: none !important;
-  }
+    window.qrcodegen = qrcodegen;
+    window.qrLibraryReady = true;
+  </script>
 
-  #result {
-    border: none;
-  }
-}
-</style>
+  <!-- کتابخانه ساخت بارکد -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 </head>
 
 <body>
 
-<div class="container">
+  <main class="container">
 
-<h1>بارکد ساز امید</h1>
+    <h1>بارکد ساز امید</h1>
 
-<p class="description">
-با این ابزار متن خود را به QR Code یا بارکد تبدیل کنید.
-</p>
+    <p class="description">
+      ساخت QR Code و انواع بارکد به‌صورت رایگان
+    </p>
 
-<label for="content">متن یا اطلاعات موردنظر:</label>
+    <label for="text">متن یا عدد مورد نظر:</label>
+    <textarea
+      id="text"
+      placeholder="متن خود را اینجا بنویسید..."
+    ></textarea>
 
-<textarea id="content"
-placeholder="متن خود را اینجا بنویسید..."></textarea>
+    <label for="type">نوع کد:</label>
+    <select id="type">
+      <option value="QR">QR Code</option>
+      <option value="CODE128">CODE128</option>
+      <option value="EAN13">EAN13</option>
+      <option value="CODE39">CODE39</option>
+      <option value="ITF">ITF</option>
+    </select>
 
-<label for="type">نوع کد:</label>
+    <label for="color">رنگ کد:</label>
+    <input
+      type="color"
+      id="color"
+      value="#111111"
+    >
 
-<select id="type">
-  <option value="QR">QR Code</option>
-  <option value="CODE128">CODE128</option>
-  <option value="EAN13">EAN13</option>
-  <option value="CODE39">CODE39</option>
-  <option value="ITF">ITF</option>
-</select>
+    <label for="size">اندازه QR Code:</label>
+    <select id="size">
+      <option value="200">200 پیکسل</option>
+      <option value="300" selected>300 پیکسل</option>
+      <option value="400">400 پیکسل</option>
+    </select>
 
-<label for="color">رنگ کد:</label>
-<input type="color" id="color" value="#000000">
+    <button id="generateButton" onclick="generateCode()">
+      ساخت کد
+    </button>
 
-<label for="size">اندازه QR:</label>
+    <p id="status" role="status"></p>
 
-<select id="size">
-  <option value="200">200 × 200</option>
-  <option value="300" selected>300 × 300</option>
-  <option value="400">400 × 400</option>
-</select>
+    <section id="resultArea">
+      <div id="qrBox"></div>
+    </section>
 
-<button onclick="generateCode()">ساخت کد</button>
+    <button id="downloadButton" class="hidden" onclick="downloadCode()">
+      دانلود تصویر PNG
+    </button>
 
-<div id="status"></div>
+    <button id="printButton" class="secondary hidden" onclick="window.print()">
+      چاپ کد
+    </button>
 
-<div id="result">
-  <div id="qr"></div>
-  <svg id="barcode"></svg>
-</div>
+    <a
+      class="contact-button"
+      href="https://rubika.ir/O_Ghazanfari123"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      ✉ ارتباط با ما
+    </a>
 
-<button class="secondary" onclick="downloadCode()">
-دانلود PNG
-</button>
+    <footer>
+      بارکد ساز امید | ساخته شده با ❤️
+    </footer>
 
-<button class="secondary" onclick="window.print()">
-چاپ کد
-</button>
+  </main>
 
-<!-- دکمه جدید ارتباط با ما -->
-<a
-  class="contact-button"
-  href="https://rubika.ir/O_Ghazanfari123"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <svg viewBox="0 0 24 24" fill="none"
-       stroke="currentColor" stroke-width="2"
-       stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
-    8.5 8.5 0 0 1-7.6 4.7
-    8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
-    a8.4 8.4 0 0 1-.9-3.8
-    8.5 8.5 0 0 1 4.7-7.6
-    8.4 8.4 0 0 1 3.8-.9h.5
-    a8.5 8.5 0 0 1 8 8v.5z"/>
-  </svg>
-  ارتباط با ما
-</a>
+  <script>
+    const textInput = document.getElementById("text");
+    const typeInput = document.getElementById("type");
+    const colorInput = document.getElementById("color");
+    const sizeInput = document.getElementById("size");
+    const qrBox = document.getElementById("qrBox");
+    const statusBox = document.getElementById("status");
+    const downloadButton = document.getElementById("downloadButton");
+    const printButton = document.getElementById("printButton");
+    const generateButton = document.getElementById("generateButton");
 
-<footer>
-بارکد ساز امید | ساخته شده با ❤️
-</footer>
+    let hasResult = false;
 
-</div>
+    function showStatus(message, success = false) {
+      statusBox.textContent = message;
+      statusBox.style.color = success ? "green" : "#c62828";
+    }
 
-<script>
-const content = document.getElementById("content");
-const type = document.getElementById("type");
-const color = document.getElementById("color");
-const size = document.getElementById("size");
-const statusBox = document.getElementById("status");
-const qrBox = document.getElementById("qr");
-const barcode = document.getElementById("barcode");
-
-let currentType = "";
-
-function generateCode() {
-  const text = content.value;
-  const selectedType = type.value;
-
-  qrBox.innerHTML = "";
-  barcode.innerHTML = "";
-  statusBox.textContent = "";
-  currentType = "";
-
-  if (!text.trim()) {
-    showError("لطفاً ابتدا متن را وارد کنید.");
-    return;
-  }
-
-  try {
-    if (selectedType === "QR") {
-      if (typeof QRCode === "undefined") {
-        throw new Error("کتابخانه QR بارگذاری نشده است.");
+    function generateQR(text) {
+      if (!window.qrLibraryReady || !window.qrcodegen) {
+        throw new Error("کتابخانه QR هنوز بارگذاری نشده است. کمی صبر کنید.");
       }
 
-      new QRCode(qrBox, {
-        text: text,
-        width: Number(size.value),
-        height: Number(size.value),
-        colorDark: color.value,
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.L
-      });
+      const QRC = window.qrcodegen;
+      const bytes = new TextEncoder().encode(text);
 
-      if (!qrBox.querySelector("canvas, img")) {
-        throw new Error("ساخت QR ناموفق بود.");
+      // تعیین UTF-8 با شناسه ECI شماره 26
+      const segments = [
+        QRC.QrSegment.makeEci(26),
+        QRC.QrSegment.makeBytes(bytes)
+      ];
+
+      const qr = QRC.QrCode.encodeSegments(
+        segments,
+        QRC.QrCode.Ecc.LOW
+      );
+
+      const outputSize = Number(sizeInput.value);
+      const quietZone = 4;
+      const totalModules = qr.size + quietZone * 2;
+      const scale = outputSize / totalModules;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = outputSize;
+      canvas.height = outputSize;
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, outputSize, outputSize);
+
+      ctx.fillStyle = colorInput.value;
+
+      for (let y = 0; y < qr.size; y++) {
+        for (let x = 0; x < qr.size; x++) {
+          if (qr.getModule(x, y)) {
+            const left = Math.round((x + quietZone) * scale);
+            const top = Math.round((y + quietZone) * scale);
+            const right = Math.round((x + quietZone + 1) * scale);
+            const bottom = Math.round((y + quietZone + 1) * scale);
+
+            ctx.fillRect(
+              left,
+              top,
+              right - left,
+              bottom - top
+            );
+          }
+        }
       }
 
-    } else {
-      if (typeof JsBarcode === "undefined") {
-        throw new Error("کتابخانه بارکد بارگذاری نشده است.");
-      }
+      qrBox.appendChild(canvas);
+    }
 
-      JsBarcode(barcode, text, {
-        format: selectedType,
-        lineColor: color.value,
+    function generateBarcode(text, type) {
+      const svg = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+      );
+
+      JsBarcode(svg, text, {
+        format: type,
+        lineColor: colorInput.value,
+        background: "#ffffff",
         width: 2,
         height: 100,
         displayValue: true,
-        margin: 10
+        font: "Arial",
+        fontSize: 16,
+        margin: 12
       });
 
-      if (!barcode.querySelector("rect")) {
-        throw new Error("ساخت بارکد ناموفق بود.");
+      qrBox.appendChild(svg);
+    }
+
+    function generateCode() {
+      const text = textInput.value.trim();
+      const type = typeInput.value;
+
+      qrBox.replaceChildren();
+      hasResult = false;
+      downloadButton.classList.add("hidden");
+      printButton.classList.add("hidden");
+
+      if (!text) {
+        showStatus("لطفاً ابتدا متن یا عدد را وارد کنید.");
+        return;
+      }
+
+      generateButton.disabled = true;
+      showStatus("در حال ساخت کد...", true);
+
+      try {
+        if (type === "QR") {
+          generateQR(text);
+        } else {
+          if (type === "ITF" && !/^\d+$/.test(text)) {
+            throw new Error("بارکد ITF فقط عدد می‌پذیرد.");
+          }
+
+          if (type === "ITF" && text.length % 2 !== 0) {
+            throw new Error("تعداد ارقام ITF باید زوج باشد.");
+          }
+
+          if (type === "EAN13" && !/^\d{12,13}$/.test(text)) {
+            throw new Error("EAN13 باید ۱۲ یا ۱۳ رقم داشته باشد.");
+          }
+
+          if (type === "CODE39" && !/^[0-9A-Z .$/+%-]+$/.test(text)) {
+            throw new Error("CODE39 فقط حروف انگلیسی بزرگ، عدد و چند علامت مشخص را می‌پذیرد.");
+          }
+
+          if (type === "CODE128" && !/^[\x20-\x7E]+$/.test(text)) {
+            throw new Error("برای CODE128 از حروف انگلیسی و اعداد استفاده کنید. برای متن فارسی QR را انتخاب کنید.");
+          }
+
+          generateBarcode(text, type);
+        }
+
+        hasResult = true;
+        downloadButton.classList.remove("hidden");
+        printButton.classList.remove("hidden");
+        showStatus("کد با موفقیت ساخته شد.", true);
+
+      } catch (error) {
+        qrBox.replaceChildren();
+        hasResult = false;
+        showStatus(error.message || "ساخت کد ناموفق بود.");
+      } finally {
+        generateButton.disabled = false;
       }
     }
 
-    currentType = selectedType;
-    statusBox.textContent = "کد با موفقیت ساخته شد.";
-    statusBox.style.color = "green";
+    async function makePngCanvas() {
+      const qrCanvas = qrBox.querySelector("canvas");
 
-  } catch (error) {
-    qrBox.innerHTML = "";
-    barcode.innerHTML = "";
-    showError("ساخت کد ناموفق بود. لطفاً متن و نوع کد را بررسی کنید.");
-    console.error(error);
-  }
-}
+      if (qrCanvas) {
+        return qrCanvas;
+      }
 
-function showError(message) {
-  statusBox.textContent = message;
-  statusBox.style.color = "red";
-}
+      const svg = qrBox.querySelector("svg");
 
-function downloadCode() {
-  if (!currentType) {
-    alert("ابتدا یک کد بسازید.");
-    return;
-  }
+      if (!svg) {
+        throw new Error("کدی برای دانلود وجود ندارد.");
+      }
 
-  if (currentType === "QR") {
-    const qrCanvas = qrBox.querySelector("canvas");
+      const svgText = new XMLSerializer().serializeToString(svg);
+      const blob = new Blob(
+        [svgText],
+        { type: "image/svg+xml;charset=utf-8" }
+      );
 
-    if (qrCanvas) {
-      saveCanvas(qrCanvas);
-      return;
+      const url = URL.createObjectURL(blob);
+
+      try {
+        const img = new Image();
+
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = url;
+        });
+
+        const width = img.naturalWidth || 600;
+        const height = img.naturalHeight || 200;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        return canvas;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
     }
 
-    const qrImage = qrBox.querySelector("img");
+    async function downloadCode() {
+      if (!hasResult) return;
 
-    if (!qrImage || !qrImage.complete) {
-      alert("تصویر QR هنوز آماده نیست.");
-      return;
+      try {
+        const canvas = await makePngCanvas();
+
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            showStatus("ساخت فایل تصویر ناموفق بود.");
+            return;
+          }
+
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+
+          link.href = url;
+          link.download = "barcode-saz-omid.png";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          URL.revokeObjectURL(url);
+          showStatus("تصویر آمادهٔ ذخیره است.", true);
+        }, "image/png");
+
+      } catch (error) {
+        showStatus("دانلود تصویر ناموفق بود.");
+      }
     }
 
-    const canvas = document.createElement("canvas");
-    canvas.width = qrImage.naturalWidth;
-    canvas.height = qrImage.naturalHeight;
+    // تغییر نوع کد، انتخاب اندازه را فقط برای QR نمایش می‌دهد
+    typeInput.addEventListener("change", () => {
+      const sizeLabel = sizeInput.previousElementSibling;
 
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(qrImage, 0, 0);
-    saveCanvas(canvas);
-    return;
-  }
-
-  const svgData = new XMLSerializer().serializeToString(barcode);
-  const blob = new Blob([svgData], {
-    type: "image/svg+xml;charset=utf-8"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const img = new Image();
-
-  img.onload = function() {
-    const canvas = document.createElement("canvas");
-    canvas.width = img.width * 2;
-    canvas.height = img.height * 2;
-
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-    URL.revokeObjectURL(url);
-    saveCanvas(canvas);
-  };
-
-  img.onerror = function() {
-    URL.revokeObjectURL(url);
-    alert("دانلود تصویر ناموفق بود.");
-  };
-
-  img.src = url;
-}
-
-function saveCanvas(canvas) {
-  const link = document.createElement("a");
-  link.download = "omid-barcode.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-}
-</script>
+      if (typeInput.value === "QR") {
+        sizeInput.classList.remove("hidden");
+        sizeLabel.classList.remove("hidden");
+      } else {
+        sizeInput.classList.add("hidden");
+        sizeLabel.classList.add("hidden");
+      }
+    });
+  </script>
 
 </body>
 </html>
